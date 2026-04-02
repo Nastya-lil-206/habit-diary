@@ -51,21 +51,26 @@ def view():
 
 
 def mark():
-    print("\nОТМЕТКА")
+    print("\nОТМЕТКА ВЫПОЛНЕНИЯ")
     view()
     try:
-        id = int(input("Какую сделали? Введи ID: "))
+        id = int(input("ID выполненной привычки: "))
         habits = load()
         for h in habits:
             if h["id"] == id:
-                h["done"] += 1
-                h["history"].append(str(date.today()))
-                save(habits)
-                print("Отмечено!")
+                # ДОБАВИЛИ: спрашиваем подтверждение
+                confirm = input(f"Отметить '{h['name']}' как выполненную? (да/нет): ")
+                if confirm.lower() == "да":
+                    h["done"] += 1
+                    h["history"].append(str(date.today()))
+                    save(habits)
+                    print(f"✓ Отмечено! Прогресс: {h['done']}/{h['target']}")
+                else:
+                    print("Отменено")
                 return
         print("Не найдено")
     except:
-        print("Ошибка")
+        print("Ошибка: введи число")
 
 
 def stats():
