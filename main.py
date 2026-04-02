@@ -85,16 +85,26 @@ def menu():
     while True:
         print("\n" + "=" * 30)
         print("1. Добавить привычку")
-        print("2. Выйти")
+        print("2. Посмотреть привычки")
+        print("3. Отметить выполнение")
+        print("4. Статистика")
+        print("5. Выйти")
+        print("6. Помощь")
         print("=" * 30)
 
-        choice = input("Выбери 1-2: ")
+        choice = input("Выбери 1-6: ")
 
         if choice == "1":
             add()
         elif choice == "2":
+            view()
+        elif choice == "3":
+            mark()
+        elif choice == "4":
+            stats()
+        elif choice == "5":
             break
         else:
-            print("Ошибка")
+            print("Ошибка, введи 1-6")
 
 menu()
