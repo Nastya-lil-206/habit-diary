@@ -18,10 +18,17 @@ def save(data):
 
 
 def add():
-    print("\nДОБАВЛЕНИЕ")
+    print("\nДОБАВЛЕНИЕ ПРИВЫЧКИ")
     name = input("Название: ")
     desc = input("Описание: ")
     target = int(input("Цель в день: "))
+
+    # ДОБАВИЛИ: проверка на разумность цели
+    if target <= 0:
+        print("Ошибка: цель должна быть больше 0!")
+        return
+    if target > 10:
+        print("Предупреждение: цель > 10, это сложно!")
 
     habits = load()
     new_id = 1
@@ -37,7 +44,7 @@ def add():
         "history": []
     })
     save(habits)
-    print("Добавлено!")
+    print(f"✓ Привычка '{name}' добавлена! ID: {new_id}")
 
 
 def view():
