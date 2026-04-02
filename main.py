@@ -58,17 +58,19 @@ def mark():
         habits = load()
         for h in habits:
             if h["id"] == id:
-                h["done"] += 1
-                h["history"].append(str(date.today()))
-                save(habits)
-                print(f"✓ Отмечено! Теперь: {h['done']}/{h['target']}")
-                # ДОБАВИЛИ: показываем дату последнего выполнения
-                print(f"  Последнее выполнение: {date.today()}")
+                confirm = input(f"Отметить '{h['name']}' как выполненную? (да/нет): ")
+                if confirm.lower() == "да":
+                    h["done"] += 1
+                    h["history"].append(str(date.today()))
+                    save(habits)
+                    print(f"✓ Отмечено! Теперь: {h['done']}/{h['target']}")
+                    print(f"  Последнее выполнение: {date.today()}")
+                else:
+                    print("Отменено")
                 return
         print("Не найдено")
     except:
         print("Ошибка: введи число")
-
 
 def stats():
     print("\nСТАТИСТИКА")
