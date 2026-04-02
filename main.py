@@ -89,9 +89,10 @@ def menu():
         print("3. Отметить выполнение")
         print("4. Статистика")
         print("5. Выйти")
+        print("6. Помощь")
         print("=" * 30)
 
-        choice = input("Выбери 1-5: ")
+        choice = input("Выбери 1-6: ")
 
         if choice == "1":
             add()
@@ -104,7 +105,6 @@ def menu():
         elif choice == "5":
             break
         else:
-            print("Ошибка, введи 1-5")
-
+            print("Ошибка")
 
 menu()
