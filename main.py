@@ -18,7 +18,7 @@ def save(data):
 
 
 def add():
-    print("\nДОБАВЛЕНИЕ")
+    print("\nДОБАВЛЕНИЕ ПРИВЫЧКИ")
     name = input("Название: ")
     desc = input("Описание: ")
     target = int(input("Цель в день: "))
@@ -37,7 +37,11 @@ def add():
         "history": []
     })
     save(habits)
-    print("Добавлено!")
+    print(f"✓ Привычка '{name}' добавлена! ID: {new_id}")
+
+    more = input("Добавить ещё одну привычку? (да/нет): ")
+    if more.lower() == "да":
+        add()
 
 
 def view():
