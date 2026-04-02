@@ -106,5 +106,4 @@ def menu():
             break
         else:
             print("Ошибка, введи 1-6")
-
 menu()
