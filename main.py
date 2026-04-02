@@ -45,6 +45,9 @@ def add():
     save(habits)
     print(f"✓ Привычка '{name}' добавлена! ID: {new_id}")
 
+    more = input("Добавить ещё одну привычку? (да/нет): ")
+    if more.lower() == "да":
+        add()
 
 def view():
     print("\nСПИСОК")
